@@ -5,7 +5,7 @@
 <h1 align="center">Users Management</h1>
 
 <h1 align="center">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/nlnadialigia/dev.finances?color=91091e&style=flat-square"/>
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/nlnadialigia/ignite-solid?color=91091e&style=flat-square"/>
 
   <img alt="Repo size" src="https://img.shields.io/github/repo-size/nlnadialigia/ignite-solid?color=91091e"/>
    
@@ -38,7 +38,7 @@
 
 # 📔 About the challenge
 
-In this Challenge we create an Users Management API.
+In this Challenge we create a user management API.
 
 The user needs to be an admin to make the list users works.
 
@@ -46,7 +46,7 @@ The user needs to be an admin to make the list users works.
 
 ### 📌 POST `/users`
 
-The route must receive `name` and `email` inside the request body to be able to create an user.
+The route must receive `name` and `email` inside the request body to be able to create a user.
 
 
 ### 📌 PATCH `/users/:user_id/admin`
@@ -59,7 +59,7 @@ The route must receive, in the request params, the user `id` and return the user
 
 ### 📌 GET `/users`
 
-The route must receive, in the request header, a properties `user_id` with the user `id` and return a list with all users created.
+The route must receive, in the request header, a property `user_id` with the user `id` and return a list with all users created.
 
 The `id` must be used to validate if the user who is requesting the list is an admin. The list response only must be done if the user is an admin.
 
@@ -67,7 +67,7 @@ The `id` must be used to validate if the user who is requesting the list is an a
 
 ## 📚 Model Test
 
-### 📌 Should be able to create an user with all props
+### 📌 Should be able to create a user with all props
 
 For this test, you must create a model with the properties below:
 ```json
@@ -85,7 +85,7 @@ The `admin` property should be started with `false` and the `id` should be autom
 ## 📚 Repository Tests
 ### 📌 Should be able to create new users
 
-For this test, the `create` method of UsersRepository file needs to receive the user's name and email to create an user from the model.
+For this test, the `create` method of UsersRepository file needs to receive the user's name and email to create a user from the model.
 
 ### 📌 Should be able to list all users
 
@@ -93,34 +93,34 @@ For this test, the `list` method of UsersRepository file return a list of all cr
 
 ### 📌 Should be able to find user by ID
 
-For this test, the `findById` method of UsersRepository file must recieve the user `id` and return an user who has the same `id`.
+For this test, the `findById` method of UsersRepository file must receive the user `id` and return an user who has the same `id`.
 
 ### 📌 Should be able to find user by e-mail address
 
-For this test, the `findByEmail` method of UsersRepository file must recieve the user `email` and return the user who has the same `email`.
+For this test, the `findByEmail` method of UsersRepository file must receive the user `email` and return the user who has the same `email`.
 
 ### 📌 Should be able to turn an user as admin
 
-For this test, the `turnAdmin` method of UsersRepository must recieve the whole user object, change the `admin` property to `true`, update the `updated_at` propety and return the updated user.
+For this test, the `turnAdmin` method of UsersRepository must receive the whole user object, change the `admin` property to `true`, update the `updated_at` property and return the updated user.
 
 ## 📚 UseCases Tests
 
 ### 📌 Should be able to create new users
 
-For this test, the `execute` method of CreateUserUseCase file must recieve the user `name` and `email` to be created, create an user through the repository's create method and return the created user.
+For this test, the `execute` method of CreateUserUseCase file must receive the user `name` and `email` to be created, create a user through the repository's create method and return the created user.
 
 ### 📌 Should not be able to create new users when email is already taken
 
 For this test, the `execute` method of CreateUserUseCase file must not allow an user to be created if exist an user with the same `email`.
 
-If exist an user with the same email retun the error message:
+If exist an user with the same email return the error message:
 ```tsx
 throw new Error("Mensagem do erro");
 ```
 
 ### 📌 Should be able to turn an user as admin
 
-For this test, the `execute` method of TurnUserAdminUseCase file must recieve the user `id`, call the repository method wich change the user to `admin` and return the user after the change.
+For this test, the `execute` method of TurnUserAdminUseCase file must receive the user `id`, call the repository method which change the user to `admin` and return the user after the change.
 
 ### 📌 Should not be able to turn a non existing user as admin
 
@@ -132,7 +132,7 @@ throw new Error("Mensagem do erro");
 ```
 ### 📌 Should be able to get user profile by ID
 
-For this test, the `execute` method of ShowUserProfileUseCase file must recieve the user `id`, call the repository's method wich search an user by `id` and return the user found.
+For this test, the `execute` method of ShowUserProfileUseCase file must receive the user `id`, call the repository's method which search an user by `id` and return the user found.
 
 ### 📌 Should not be able to show profile of a non existing user
 
@@ -144,11 +144,11 @@ throw new Error("Mensagem do erro");
 ```
 ### 📌 Should be able to list all users
 
-For this test, the `execute` method of ListAllUsersUseCase file must recieve the user `id`, call the repository's method which return all created users and return this info.
+For this test, the `execute` method of ListAllUsersUseCase file must receive the user `id`, call the repository's method which return all created users and return this info.
 
 ### 📌 Should not be able to a non admin user get list of all users
 
-For this test, the `execute` method of ListAllUsersUseCase must not allow an user who is not a `admin` acess the created users.
+For this test, the `execute` method of ListAllUsersUseCase must not allow an user who is not a `admin` access the created users.
 
 If the user is not an `admin`, return a message error:
 ```tsx
@@ -156,7 +156,7 @@ throw new Error("Mensagem do erro");
 ```
 ### 📌 Should not be able to a non existing user get list of all users
 
-For this test, the `execute` method of ListAllUsersUse Case file must not allow an user does not exist, acess the created users list.
+For this test, the `execute` method of ListAllUsersUse Case file must not allow an user does not exist, access the created users list.
 
 If the user does not exist, return a message error:
 ```tsx
@@ -188,7 +188,7 @@ For this test, if an error has occurred in useCase, return a response with statu
 ## 📝 Rota - [GET] /users/:user_id
 ### 📌 Should be able to get user profile by ID
 
-For this test, using the proper useCase, the route must recieve the user `id` by route params and return the founded user object in the response body.
+For this test, using the proper useCase, the route must receive the user `id` by route params and return the founded user object in the response body.
 
 ### 📌 Should not be able to show profile of a non existing user
 
@@ -197,7 +197,7 @@ For this test, if an error has occurred in useCase, return a response with statu
 ## 📝 Rota - [GET] /users
 ### 📌 Should be able to list all users
 
-For this test, using the proper useCase, the route must recieve the `admin` user `id` from `user_id` request header and return a user list created.
+For this test, using the proper useCase, the route must receive the `admin` user `id` from `user_id` request header and return a user list created.
 
 ### 📌 Should not be able to a non admin user get list of all users and Should not be able to a non existing user get list of all users
 
@@ -211,7 +211,7 @@ Implementation of extra features.
 
 For this test, the `execute` method of CreateUserUseCase file must not allow an user to be created if the field `email` or `name` is empty.
 
-If exist an user with the same email retun the error message:
+If exist an user with the same email return the error message:
 ```tsx
 throw new Error("Mensagem do erro");
 ```
